@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Pessoal - Mini Skoob</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --brown-dark: #5D4037;
+            --brown-medium: #8D6E63;
+            --brown-light: #D7CCC8;
+            --nude: #EFEBE9;
+            --nude-dark: #D7CCC8;
+            --white: #FFFFFF;
+            --green-dark: #2E7D32;
+            --green-medium: #4CAF50;
+            --green-light: #A5D6A7;
+            --shadow: 0 4px 12px rgba(93, 64, 55, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background-color: var(--nude);
+            color: var(--brown-dark);
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(141, 110, 99, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(93, 64, 55, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background-color: var(--brown-dark);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--green-medium), var(--brown-light));
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .library-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--brown-medium);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(93, 64, 55, 0.15);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--brown-medium);
+            font-size: 1rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Add Book Form */
+        .add-book-section {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            border-left: 5px solid var(--green-medium);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--nude-dark);
+            color: var(--brown-dark);
+        }
+
+        .section-title i {
+            margin-right: 12px;
+            font-size: 1.5rem;
+            color: var(--brown-medium);
+        }
+
+        .section-title h2 {
+            font-size: 1.6rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--brown-medium);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--brown-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--brown-dark);
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brown-medium);
+            box-shadow: 0 0 0 3px rgba(141, 110, 99, 0.2);
+        }
+
+        .status-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .status-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid var(--brown-light);
+            border-radius: 6px;
+            background-color: var(--white);
+            color: var(--brown-medium);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .status-btn:hover {
+            background-color: var(--nude);
+        }
+
+        .status-btn.active {
+            border-color: var(--green-medium);
+            background-color: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .progress-container {
+            margin-top: 15px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--brown-medium);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--brown-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--green-medium);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .add-book-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--brown-dark);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .add-book-btn:hover {
+            background-color: var(--brown-medium);
+            transform: translateY(-2px);
+        }
+
+        /* Books Library */
+        .books-library {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--brown-medium);
+        }
+
+        .library-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: var(--nude);
+            border: 2px solid transparent;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--brown-medium);
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            background-color: var(--brown-light);
+        }
+
+        .filter-btn.active {
+            background-color: var(--brown-dark);
+            color: var(--white);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* Custom scrollbar */
+        .books-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .books-grid::-webkit-scrollbar-track {
+            background: var(--nude);
+            border-radius: 10px;
+        }
+
+        .books-grid::-webkit-scrollbar-thumb {
+            background: var(--brown-medium);
+            border-radius: 10px;
+        }
+
+        .book-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(93, 64, 55, 0.15);
+        }
+
+        .book-card.lido {
+            border-top-color: var(--green-medium);
+        }
+
+        .book-card.lendo {
+            border-top-color: var(--brown-medium);
+        }
+
+        .book-card.quero-ler {
+            border-top-color: var(--brown-light);
+        }
+
+        .book-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .book-status.lido {
+            background-color: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .book-status.lendo {
+            background-color: var(--brown-light);
+            color: var(--brown-dark);
+        }
+
+        .book-status.quero-ler {
+            background-color: var(--nude-dark);
+            color: var(--brown-medium);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 180px;
+            background-color: var(--nude);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brown-medium);
+            font-size: 4rem;
+            overflow: hidden;
+        }
+
+        .book-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .book-author {
+            color: var(--brown-medium);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .book-pages {
+            color: var(--brown-medium);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .book-review {
+            background-color: var(--nude);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--brown-dark);
+            border-left: 3px solid var(--brown-light);
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .book-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .edit-btn {
+            background-color: var(--brown-light);
+            color: var(--brown-dark);
+        }
+
+        .delete-btn {
+            background-color: rgba(93, 64, 55, 0.1);
+            color: var(--brown-medium);
+        }
+
+        .action-btn:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            border-left: 5px solid var(--green-dark);
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .review-card {
+            background-color: var(--nude);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border: 1px solid var(--brown-light);
+        }
+
+        .review-book-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 5px;
+        }
+
+        .review-book-author {
+            color: var(--brown-medium);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .review-text {
+            color: var(--brown-dark);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .star {
+            color: var(--brown-light);
+            font-size: 1.2rem;
+        }
+
+        .star.filled {
+            color: #FFC107;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: var(--brown-medium);
+            border-top: 1px solid var(--brown-light);
+            font-style: italic;
+        }
+
+        footer p:first-child {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(93, 64, 55, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--brown-light);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--brown-medium);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--brown-dark);
+        }
+
+        .modal-title {
+            color: var(--brown-dark);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--brown-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                gap: 20px;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .reviews-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .library-filters {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-book"></i> Biblioteca Pessoal</h1>
+            <p>Seu mini Skoob para organizar e revisar seus livros</p>
+        </header>
+        
+        <div class="library-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="total-books">0</div>
+                <div class="stat-label">Total de Livros</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="read-books">0</div>
+                <div class="stat-label">Lidos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="reading-books">0</div>
+                <div class="stat-label">Lendo</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="want-books">0</div>
+                <div class="stat-label">Quero Ler</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <!-- Add Book Form -->
+            <div class="add-book-section">
+                <div class="section-title">
+                    <i class="fas fa-plus-circle"></i>
+                    <h2>Adicionar Livro</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="book-title">Título do Livro</label>
+                    <input type="text" id="book-title" class="form-control" placeholder="Digite o título do livro">
+                </div>
+                
+                <div class="form-group">
+                    <label for="book-author">Autor</label>
+                    <input type="text" id="book-author" class="form-control" placeholder="Nome do autor">
+                </div>
+                
+                <div class="form-group">
+                    <label for="book-pages">Número de Páginas</label>
+                    <input type="number" id="book-pages" class="form-control" placeholder="Ex: 250" min="1" max="5000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Status</label>
+                    <div class="status-buttons">
+                        <button class="status-btn active" data-status="quero-ler">Quero Ler</button>
+                        <button class="status-btn" data-status="lendo">Lendo</button>
+                        <button class="status-btn" data-status="lido">Lido</button>
+                    </div>
+                </div>
+                
+                <div class="form-group progress-container" id="progress-container" style="display: none;">
+                    <div class="progress-label">
+                        <span>Progresso de Leitura</span>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <input type="range" id="progress-slider" class="form-control" min="0" max="100" value="0" style="margin-top: 10px;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="book-review">Resenha / Notas</label>
+                    <textarea id="book-review" class="form-control" rows="4" placeholder="Escreva sua resenha, notas ou impressões sobre o livro..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="book-rating">Avaliação (1-5 estrelas)</label>
+                    <div class="rating-stars" id="rating-stars">
+                        <span class="star" data-value="1">☆</span>
+                        <span class="star" data-value="2">☆</span>
+                        <span class="star" data-value="3">☆</span>
+                        <span class="star" data-value="4">☆</span>
+                        <span class="star" data-value="5">☆</span>
+                    </div>
+                </div>
+                
+                <button class="add-book-btn" id="add-book-btn">
+                    <i class="fas fa-book-medical"></i> Adicionar à Biblioteca
+                </button>
+            </div>
+            
+            <!-- Books Library -->
+            <div class="books-library">
+                <div class="section-title">
+                    <i class="fas fa-books"></i>
+                    <h2>Minha Biblioteca</h2>
+                </div>
+                
+                <div class="library-filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="lido">Lidos</button>
+                    <button class="filter-btn" data-filter="lendo">Lendo</button>
+                    <button class="filter-btn" data-filter="quero-ler">Quero Ler</button>
+                </div>
+                
+                <div class="books-grid" id="books-grid">
+                    <!-- Books will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Reviews Section -->
+        <div class="reviews-section">
+            <div class="section-title">
+                <i class="fas fa-pen-fancy"></i>
+                <h2>Minhas Resenhas</h2>
+            </div>
+            
+            <div class="reviews-container" id="reviews-container">
+                <!-- Reviews will be added here dynamically -->
+            </div>
+        </div>
+        
+        <footer>
+            <p>Biblioteca Pessoal &copy; 2023 - Seu mini Skoob</p>
+            <p style="margin-top: 10px; font-size: 0.95rem;">
+                <i class="fas fa-book-reader"></i> Mantenha seu hábito de leitura organizado e registrado!
+            </p>
+        </footer>
+    </div>
+
+    <!-- Edit Book Modal -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-edit-modal">&times;</button>
+            <h2 class="modal-title">Editar Livro</h2>
+            
+            <div class="form-group">
+                <label for="edit-book-title">Título do Livro</label>
+                <input type="text" id="edit-book-title" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-book-author">Autor</label>
+                <input type="text" id="edit-book-author" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-book-pages">Número de Páginas</label>
+                <input type="number" id="edit-book-pages" class="form-control" min="1" max="5000">
+            </div>
+            
+            <div class="form-group">
+                <label>Status</label>
+                <div class="status-buttons">
+                    <button class="status-btn" data-status="quero-ler">Quero Ler</button>
+                    <button class="status-btn" data-status="lendo">Lendo</button>
+                    <button class="status-btn" data-status="lido">Lido</button>
+                </div>
+            </div>
+            
+            <div class="form-group progress-container" id="edit-progress-container">
+                <div class="progress-label">
+                    <span>Progresso de Leitura</span>
+                    <span id="edit-progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="edit-progress-fill" style="width: 0%"></div>
+                </div>
+                <input type="range" id="edit-progress-slider" class="form-control" min="0" max="100" value="0" style="margin-top: 10px;">
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-book-review">Resenha / Notas</label>
+                <textarea id="edit-book-review" class="form-control" rows="4"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="edit-book-rating">Avaliação (1-5 estrelas)</label>
+                <div class="rating-stars" id="edit-rating-stars">
+                    <span class="star" data-value="1">☆</span>
+                    <span class="star" data-value="2">☆</span>
+                    <span class="star" data-value="3">☆</span>
+                    <span class="star" data-value="4">☆</span>
+                    <span class="star" data-value="5">☆</span>
+                </div>
+            </div>
+            
+            <button class="add-book-btn" id="save-edit-btn">
+                <i class="fas fa-save"></i> Salvar Alterações
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const bookTitleInput = document.getElementById('book-title');
+        const bookAuthorInput = document.getElementById('book-author');
+        const bookPagesInput = document.getElementById('book-pages');
+        const bookReviewInput = document.getElementById('book-review');
+        const statusButtons = document.querySelectorAll('.status-btn');
+        const progressContainer = document.getElementById('progress-container');
+        const progressSlider = document.getElementById('progress-slider');
+        const progressFill = document.getElementById('progress-fill');
+        const progressPercentage = document.getElementById('progress-percentage');
+        const addBookBtn = document.getElementById('add-book-btn');
+        const ratingStars = document.getElementById('rating-stars').querySelectorAll('.star');
+        
+        const editBookTitleInput = document.getElementById('edit-book-title');
+        const editBookAuthorInput = document.getElementById('edit-book-author');
+        const editBookPagesInput = document.getElementById('edit-book-pages');
+        const editBookReviewInput = document.getElementById('edit-book-review');
+        const editStatusButtons = document.querySelectorAll('#edit-modal .status-btn');
+        const editProgressContainer = document.getElementById('edit-progress-container');
+        const editProgressSlider = document.getElementById('edit-progress-slider');
+        const editProgressFill = document.getElementById('edit-progress-fill');
+        const editProgressPercentage = document.getElementById('edit-progress-percentage');
+        const editRatingStars = document.getElementById('edit-rating-stars').querySelectorAll('.star');
+        const saveEditBtn = document.getElementById('save-edit-btn');
+        const editModal = document.getElementById('edit-modal');
+        const closeEditModal = document.getElementById('close-edit-modal');
+        
+        const booksGrid = document.getElementById('books-grid');
+        const reviewsContainer = document.getElementById('reviews-container');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        const totalBooksEl = document.getElementById('total-books');
+        const readBooksEl = document.getElementById('read-books');
+        const readingBooksEl = document.getElementById('reading-books');
+        const wantBooksEl = document.getElementById('want-books');
+
+        // Variables
+        let books = JSON.parse(localStorage.getItem('personalLibrary')) || [];
+        let currentStatus = 'quero-ler';
+        let currentRating = 0;
+        let currentProgress = 0;
+        let editingBookId = null;
+
+        // Initialize the app
+        function initApp() {
+            // Load books from localStorage
+            loadBooks();
+            updateStats();
+            renderBooks();
+            renderReviews();
+            
+            // Add sample data if empty
+            if (books.length === 0) {
+                addSampleBooks();
+            }
+        }
+
+        // Status button handling
+        statusButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                statusButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentStatus = btn.dataset.status;
+                
+                // Show/hide progress bar based on status
+                if (currentStatus === 'lendo') {
+                    progressContainer.style.display = 'block';
+                } else {
+                    progressContainer.style.display = 'none';
+                }
+            });
+        });
+
+        // Edit modal status button handling
+        editStatusButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                editStatusButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Show/hide progress bar based on status in edit modal
+                if (btn.dataset.status === 'lendo') {
+                    editProgressContainer.style.display = 'block';
+                } else {
+                    editProgressContainer.style.display = 'none';
+                }
+            });
+        });
+
+        // Progress slider handling
+        progressSlider.addEventListener('input', (e) => {
+            currentProgress = parseInt(e.target.value);
+            progressFill.style.width = `${currentProgress}%`;
+            progressPercentage.textContent = `${currentProgress}%`;
+        });
+
+        // Edit progress slider handling
+        editProgressSlider.addEventListener('input', (e) => {
+            const progress = parseInt(e.target.value);
+            editProgressFill.style.width = `${progress}%`;
+            editProgressPercentage.textContent = `${progress}%`;
+        });
+
+        // Rating stars handling
+        ratingStars.forEach(star => {
+            star.addEventListener('click', () => {
+                const value = parseInt(star.dataset.value);
+                currentRating = value;
+                
+                ratingStars.forEach((s, index) => {
+                    if (index < value) {
+                        s.textContent = '★';
+                        s.classList.add('filled');
+                    } else {
+                        s.textContent = '☆';
+                        s.classList.remove('filled');
+                    }
+                });
+            });
+        });
+
+        // Edit rating stars handling
+        editRatingStars.forEach(star => {
+            star.addEventListener('click', () => {
+                const value = parseInt(star.dataset.value);
+                
+                editRatingStars.forEach((s, index) => {
+                    if (index < value) {
+                        s.textContent = '★';
+                        s.classList.add('filled');
+                    } else {
+                        s.textContent = '☆';
+                        s.classList.remove('filled');
+                    }
+                });
+            });
+        });
+
+        // Add book function
+        addBookBtn.addEventListener('click', () => {
+            const title = bookTitleInput.value.trim();
+            const author = bookAuthorInput.value.trim();
+            const pages = parseInt(bookPagesInput.value) || 0;
+            const review = bookReviewInput.value.trim();
+            
+            if (!title || !author) {
+                alert('Por favor, preencha pelo menos o título e o autor do livro.');
+                return;
+            }
+            
+            const book = {
+                id: Date.now(),
+                title: title,
+                author: author,
+                pages: pages,
+                status: currentStatus,
+                progress: currentStatus === 'lendo' ? currentProgress : (currentStatus === 'lido' ? 100 : 0),
+                review: review,
+                rating: currentRating,
+                addedDate: new Date().toISOString(),
+                coverColor: getRandomCoverColor()
+            };
+            
+            books.push(book);
+            saveBooks();
+            renderBooks();
+            renderReviews();
+            updateStats();
+            resetForm();
+            
+            // Show success message
+            showNotification(`"${title}" adicionado à sua biblioteca!`, 'success');
+        });
+
+        // Edit book function
+        saveEditBtn.addEventListener('click', () => {
+            if (editingBookId === null) return;
+            
+            const bookIndex = books.findIndex(b => b.id === editingBookId);
+            if (bookIndex === -1) return;
+            
+            const title = editBookTitleInput.value.trim();
+            const author = editBookAuthorInput.value.trim();
+            const pages = parseInt(editBookPagesInput.value) || 0;
+            const review = editBookReviewInput.value.trim();
+            
+            if (!title || !author) {
+                alert('Por favor, preencha pelo menos o título e o autor do livro.');
+                return;
+            }
+            
+            // Get selected status from edit modal
+            const activeStatusBtn = document.querySelector('#edit-modal .status-btn.active');
+            const status = activeStatusBtn ? activeStatusBtn.dataset.status : 'quero-ler';
+            
+            // Get rating from edit modal
+            let rating = 0;
+            editRatingStars.forEach((star, index) => {
+                if (star.textContent === '★') {
+                    rating = index + 1;
+                }
+            });
+            
+            // Get progress from edit modal
+            const progress = status === 'lendo' ? parseInt(editProgressSlider.value) : (status === 'lido' ? 100 : 0);
+            
+            // Update book
+            books[bookIndex] = {
+                ...books[bookIndex],
+                title: title,
+                author: author,
+                pages: pages,
+                status: status,
+                progress: progress,
+                review: review,
+                rating: rating
+            };
+            
+            saveBooks();
+            renderBooks();
+            renderReviews();
+            updateStats();
+            editModal.style.display = 'none';
+            editingBookId = null;
+            
+            // Show success message
+            showNotification(`"${title}" atualizado com sucesso!`, 'success');
+        });
+
+        // Reset form after adding book
+        function resetForm() {
+            bookTitleInput.value = '';
+            bookAuthorInput.value = '';
+            bookPagesInput.value = '';
+            bookReviewInput.value = '';
+            currentProgress = 0;
+            progressSlider.value = 0;
+            progressFill.style.width = '0%';
+            progressPercentage.textContent = '0%';
+            currentRating = 0;
+            
+            ratingStars.forEach(star => {
+                star.textContent = '☆';
+                star.classList.remove('filled');
+            });
+            
+            // Reset status to default
+            statusButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.status === 'quero-ler') {
+                    btn.classList.add('active');
+                    currentStatus = 'quero-ler';
+                }
+            });
+            
+            progressContainer.style.display = 'none';
+        }
+
+        // Load books from localStorage
+        function loadBooks() {
+            const savedBooks = localStorage.getItem('personalLibrary');
+            if (savedBooks) {
+                books = JSON.parse(savedBooks);
+            }
+        }
+
+        // Save books to localStorage
+        function saveBooks() {
+            localStorage.setItem('personalLibrary', JSON.stringify(books));
+        }
+
+        // Render books to the grid
+        function renderBooks(filter = 'all') {
+            booksGrid.innerHTML = '';
+            
+            let filteredBooks = [...books];
+            
+            // Apply filter
+            if (filter !== 'all') {
+                filteredBooks = filteredBooks.filter(book => book.status === filter);
+            }
+            
+            // Sort by added date (newest first)
+            filteredBooks.sort((a, b) => new Date(b.addedDate) - new Date(a.addedDate));
+            
+            if (filteredBooks.length === 0) {
+                booksGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--brown-medium);">
+                        <i class="fas fa-book-open" style="font-size: 3rem; margin-bottom: 15px; color: var(--brown-light);"></i>
+                        <p style="font-size: 1.2rem;">Nenhum livro encontrado.</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">${filter === 'all' ? 'Adicione seu primeiro livro usando o formulário ao lado!' : 'Nenhum livro com este status.'}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredBooks.forEach(book => {
+                const bookElement = document.createElement('div');
+                bookElement.className = `book-card ${book.status}`;
+                
+                // Determine progress text based on status
+                let progressText = '';
+                if (book.status === 'lendo') {
+                    progressText = `${book.progress}% lido`;
+                } else if (book.status === 'lido') {
+                    progressText = 'Concluído';
+                } else {
+                    progressText = 'Aguardando leitura';
+                }
+                
+                // Generate star rating HTML
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHtml += `<span class="star ${i <= book.rating ? 'filled' : ''}">${i <= book.rating ? '★' : '☆'}</span>`;
+                }
+                
+                bookElement.innerHTML = `
+                    <div class="book-status ${book.status}">${book.status.replace('-', ' ')}</div>
+                    <div class="book-cover" style="background-color: ${book.coverColor};">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="book-title">${book.title}</h3>
+                    <p class="book-author">${book.author}</p>
+                    <p class="book-pages"><i class="fas fa-file-alt"></i> ${book.pages} páginas</p>
+                    <p class="book-pages"><i class="fas fa-chart-line"></i> ${progressText}</p>
+                    ${book.rating > 0 ? `<div class="book-pages"><i class="fas fa-star"></i> ${book.rating}/5</div>` : ''}
+                    ${book.review ? `<div class="book-review">${book.review}</div>` : ''}
+                    <div class="book-actions">
+                        <button class="action-btn edit-btn" data-id="${book.id}">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="action-btn delete-btn" data-id="${book.id}">
+                            <i class="fas fa-trash"></i> Remover
+                        </button>
+                    </div>
+                `;
+                
+                booksGrid.appendChild(bookElement);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const bookId = parseInt(e.currentTarget.dataset.id);
+                    openEditModal(bookId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const bookId = parseInt(e.currentTarget.dataset.id);
+                    deleteBook(bookId);
+                });
+            });
+        }
+
+        // Render reviews
+        function renderReviews() {
+            reviewsContainer.innerHTML = '';
+            
+            // Filter books with reviews
+            const booksWithReviews = books.filter(book => book.review && book.review.trim() !== '');
+            
+            if (booksWithReviews.length === 0) {
+                reviewsContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--brown-medium);">
+                        <i class="fas fa-pen" style="font-size: 3rem; margin-bottom: 15px; color: var(--brown-light);"></i>
+                        <p style="font-size: 1.2rem;">Nenhuma resenha ainda.</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">Adicione resenhas aos seus livros para vê-las aqui!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort by rating (highest first) then by date
+            booksWithReviews.sort((a, b) => {
+                if (b.rating !== a.rating) return b.rating - a.rating;
+                return new Date(b.addedDate) - new Date(a.addedDate);
+            });
+            
+            booksWithReviews.forEach(book => {
+                // Generate star rating HTML
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHtml += `<span class="star ${i <= book.rating ? 'filled' : ''}">${i <= book.rating ? '★' : '☆'}</span>`;
+                }
+                
+                const reviewElement = document.createElement('div');
+                reviewElement.className = 'review-card';
+                reviewElement.innerHTML = `
+                    <h3 class="review-book-title">${book.title}</h3>
+                    <p class="review-book-author">${book.author}</p>
+                    <div class="review-text">${book.review}</div>
+                    ${book.rating > 0 ? `
+                    <div class="review-rating">
+                        ${starsHtml}
+                        <span style="margin-left: 10px; color: var(--brown-medium); font-weight: 600;">${book.rating}/5</span>
+                    </div>
+                    ` : ''}
+                `;
+                
+                reviewsContainer.appendChild(reviewElement);
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = books.length;
+            const read = books.filter(book => book.status === 'lido').length;
+            const reading = books.filter(book => book.status === 'lendo').length;
+            const want = books.filter(book => book.status === 'quero-ler').length;
+            
+            totalBooksEl.textContent = total;
+            readBooksEl.textContent = read;
+            readingBooksEl.textContent = reading;
+            wantBooksEl.textContent = want;
+        }
+
+        // Filter books by status
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderBooks(btn.dataset.filter);
+            });
+        });
+
+        // Open edit modal
+        function openEditModal(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (!book) return;
+            
+            editingBookId = bookId;
+            
+            // Fill form with book data
+            editBookTitleInput.value = book.title;
+            editBookAuthorInput.value = book.author;
+            editBookPagesInput.value = book.pages;
+            editBookReviewInput.value = book.review || '';
+            
+            // Set status
+            editStatusButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.status === book.status) {
+                    btn.classList.add('active');
+                    
+                    // Show/hide progress bar based on status
+                    if (book.status === 'lendo') {
+                        editProgressContainer.style.display = 'block';
+                    } else {
+                        editProgressContainer.style.display = 'none';
+                    }
+                }
+            });
+            
+            // Set progress
+            editProgressSlider.value = book.progress;
+            editProgressFill.style.width = `${book.progress}%`;
+            editProgressPercentage.textContent = `${book.progress}%`;
+            
+            // Set rating
+            editRatingStars.forEach((star, index) => {
+                if (index < book.rating) {
+                    star.textContent = '★';
+                    star.classList.add('filled');
+                } else {
+                    star.textContent = '☆';
+                    star.classList.remove('filled');
+                }
+            });
+            
+            // Show modal
+            editModal.style.display = 'flex';
+        }
+
+        // Close edit modal
+        closeEditModal.addEventListener('click', () => {
+            editModal.style.display = 'none';
+            editingBookId = null;
+        });
+
+        // Close modal when clicking outside
+        editModal.addEventListener('click', (e) => {
+            if (e.target === editModal) {
+                editModal.style.display = 'none';
+                editingBookId = null;
+            }
+        });
+
+        // Delete book
+        function deleteBook(bookId) {
+            if (!confirm('Tem certeza que deseja remover este livro da sua biblioteca?')) {
+                return;
+            }
+            
+            const bookIndex = books.findIndex(b => b.id === bookId);
+            if (bookIndex === -1) return;
+            
+            const bookTitle = books[bookIndex].title;
+            books.splice(bookIndex, 1);
+            
+            saveBooks();
+            renderBooks();
+            renderReviews();
+            updateStats();
+            
+            // Show notification
+            showNotification(`"${bookTitle}" removido da sua biblioteca.`, 'info');
+        }
+
+        // Get random cover color from our palette
+        function getRandomCoverColor() {
+            const colors = [
+                '#D7CCC8', // light brown
+                '#EFEBE9', // nude
+                '#A5D6A7', // light green
+                '#C8E6C9', // very light green
+                '#FFCCBC', // light peach (complementary)
+                '#F5F5F5'  // light gray
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--green-medium)' : 'var(--brown-medium)'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                max-width: 350px;
+                border-left: 5px solid ${type === 'success' ? 'var(--green-dark)' : 'var(--brown-dark)'};
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}" style="font-size: 1.3rem;"></i>
+                <div>${message}</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 5000);
+            
+            // Add CSS animations if not already added
+            if (!document.getElementById('notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Add sample books for demonstration
+        function addSampleBooks() {
+            const sampleBooks = [
+                {
+                    id: 1,
+                    title: "O Pequeno Príncipe",
+                    author: "Antoine de Saint-Exupéry",
+                    pages: 96,
+                    status: "lido",
+                    progress: 100,
+                    review: "Uma obra atemporal sobre a importância de ver com o coração. A simplicidade da narrativa esconde profundas reflexões sobre amizade, amor e responsabilidade.",
+                    rating: 5,
+                    addedDate: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+                    coverColor: "#D7CCC8"
+                },
+                {
+                    id: 2,
+                    title: "1984",
+                    author: "George Orwell",
+                    pages: 328,
+                    status: "lendo",
+                    progress: 65,
+                    review: "Uma distopia assustadoramente atual sobre vigilância e controle estatal. A cada página fico mais impressionado com a visão de Orwell.",
+                    rating: 4,
+                    addedDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                    coverColor: "#EFEBE9"
+                },
+                {
+                    id: 3,
+                    title: "Dom Casmurro",
+                    author: "Machado de Assis",
+                    pages: 256,
+                    status: "lido",
+                    progress: 100,
+                    review: "A genialidade de Machado em criar um narrador não confiável que nos faz questionar até o fim: Capitu traiu ou não Bentinho?",
+                    rating: 5,
+                    addedDate: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString(),
+                    coverColor: "#A5D6A7"
+                },
+                {
+                    id: 4,
+                    title: "Cem Anos de Solidão",
+                    author: "Gabriel García Márquez",
+                    pages: 448,
+                    status: "quero-ler",
+                    progress: 0,
+                    review: "",
+                    rating: 0,
+                    addedDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                    coverColor: "#C8E6C9"
+                },
+                {
+                    id: 5,
+                    title: "Harry Potter e a Pedra Filosofal",
+                    author: "J.K. Rowling",
+                    pages: 264,
+                    status: "lido",
+                    progress: 100,
+                    review: "O início de uma jornada mágica que marcou gerações. A forma como Rowling constrói o mundo bruxo é incrível.",
+                    rating: 5,
+                    addedDate: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString(),
+                    coverColor: "#FFCCBC"
+                },
+                {
+                    id: 6,
+                    title: "A Revolução dos Bichos",
+                    author: "George Orwell",
+                    pages: 152,
+                    status: "quero-ler",
+                    progress: 0,
+                    review: "",
+                    rating: 0,
+                    addedDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+                    coverColor: "#F5F5F5"
+                }
+            ];
+            
+            books = sampleBooks;
+            saveBooks();
+        }
+
+        // Initialize the app
+        initApp();
+    </script>
+</body>
+</html>
